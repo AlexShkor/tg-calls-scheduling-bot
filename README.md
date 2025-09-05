@@ -9,6 +9,8 @@ A Telegram bot that schedules video calls using Jitsi, records them, and forward
 - 👥 Group management for forwarding recordings
 - 🔔 Notifications for scheduled calls
 - 📁 Local storage of recordings
+- 🌐 Web interface to verify service status
+- 🔗 Webhook initiation functionality
 
 ## Prerequisites
 
@@ -55,6 +57,10 @@ A Telegram bot that schedules video calls using Jitsi, records them, and forward
    - `/groups` - Manage your groups
    - `/recordings` - Access your call recordings
 
+3. Access the web interface at `http://localhost:8000` to:
+   - Verify the service is running
+   - Initiate webhook connections (for production deployment)
+
 ## Project Structure
 
 ```
@@ -68,6 +74,16 @@ tg-calls-scheduling/
 ├── config/              # Configuration files
 ├── requirements.txt     # Python dependencies
 └── README.md            # This file
+
+## Web Interface
+
+The service includes a web interface accessible at `http://localhost:8000` when running locally.
+The web interface provides:
+
+- Service status verification
+- Webhook initiation functionality
+
+When deployed with Docker, the web interface is accessible on port 800.
 ```
 
 ## How It Works
@@ -127,6 +143,14 @@ For production deployment, consider using:
    ```bash
    docker-compose up -d
    ```
+
+## Webhook Setup
+
+For production deployments, you can set up webhooks for your Telegram bot:
+
+1. Access the web interface at `http://your-domain.com:8000`
+2. Click the "Initiate Webhook Connection" button
+3. Configure your domain in the Telegram Bot API settings
 
 ## License
 
